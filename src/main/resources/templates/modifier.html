@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Modifier un contact</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<main class="conteneur petit-conteneur">
+
+    <section class="carte">
+
+        <h1>Modifier le contact</h1>
+
+        <form th:action="@{/contacts/{id}/modifier(
+                  id=${contact.id}
+              )}"
+              method="post"
+              class="formulaire">
+
+            <div class="champ">
+                <label for="nom">Nom</label>
+
+                <input id="nom"
+                       name="nom"
+                       type="text"
+                       th:value="${contact.nom}"
+                       required>
+            </div>
+
+            <div class="champ">
+                <label for="telephone">Téléphone</label>
+
+                <input id="telephone"
+                       name="telephone"
+                       type="text"
+                       th:value="${contact.telephone}"
+                       required>
+            </div>
+
+            <div class="champ">
+                <label for="email">Email</label>
+
+                <input id="email"
+                       name="email"
+                       type="email"
+                       th:value="${contact.email}"
+                       required>
+            </div>
+
+            <div class="champ">
+                <label for="adresse">Adresse</label>
+
+                <input id="adresse"
+                       name="adresse"
+                       type="text"
+                       th:value="${contact.adresse}">
+            </div>
+
+            <div class="actions-formulaire">
+
+                <a th:href="@{/}"
+                   class="bouton bouton-secondaire">
+                    Annuler
+                </a>
+
+                <button type="submit"
+                        class="bouton bouton-principal">
+                    Enregistrer
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+</body>
+</html>

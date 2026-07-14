@@ -1,3 +1,5 @@
+package com.gestioncontacts;
+
 /**
  * Exception levée lorsqu'on cherche un contact par son id
  * et qu'aucun contact ne correspond.

@@ -1,13 +1,23 @@
+package com.gestioncontacts;
+
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+import org.springframework.stereotype.Service;
+
 /**
- * ContactService
+ * com.gestioncontacts.ContactService
  * Contient toute la logique métier : gestion de la liste des contacts,
  * validation des règles de gestion, et sauvegarde/chargement sur fichier.
  */
+@Service
 public class ContactService {
 
     private final List<Contact> contacts = new ArrayList<>();
@@ -105,6 +115,43 @@ public class ContactService {
                 writer.write(c.versligneCsv());
                 writer.newLine();
             }
+        }
+    }
+
+    public Contact rechercherParId(int id) throws Exception {
+
+        String sql = """
+            SELECT *
+            FROM contacts
+            WHERE id = ?
+            """;
+
+        try (
+                Connection connexion = Database.getConnection();
+                PreparedStatement statement =
+                        connexion.prepareStatement(sql)
+        ) {
+            statement.setInt(1, id);
+
+            ResultSet resultat = statement.executeQuery();
+
+            if (resultat.next()) {
+                return new Contact(
+                        resultat.getInt("id"),
+                        resultat.getString("nom"),
+                        resultat.getString("telephone"),
+                        resultat.getString("email"),
+                        resultat.getString("adresse")
+                );
+            }
+
+            throw new Exception("Contact introuvable.");
+
+        } catch (SQLException e) {
+            throw new Exception(
+                    "Erreur lors de la recherche : "
+                            + e.getMessage()
+            );
         }
     }
 

@@ -1,7 +1,8 @@
-EmailInvalideException.class
-ContactIntrouvableException.class
-Main.class
-Database.class
-TelephoneExisteDejaException.class
-ContactService.class
-Contact.class
+com\gestioncontacts\EmailInvalideException.class
+com\gestioncontacts\ContactIntrouvableException.class
+com\gestioncontacts\Database.class
+com\gestioncontacts\TelephoneExisteDejaException.class
+com\gestioncontacts\ContactController.class
+com\gestioncontacts\Contact.class
+com\gestioncontacts\ContactService.class
+com\gestioncontacts\Main.class

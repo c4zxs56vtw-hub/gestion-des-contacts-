@@ -1,3 +1,5 @@
+package com.gestioncontacts;
+
 public class Contact {
 private  int id;
 private String nom;
@@ -57,7 +59,7 @@ public Contact(int id, String nom, String telephone, String email, String adress
     }
 
     /**
-     * Reconstruit un Contact à partir d'une ligne CSV lue dans le fichier.
+     * Reconstruit un com.gestioncontacts.Contact à partir d'une ligne CSV lue dans le fichier.
      */
     public static Contact depuisLigneCsv(String ligne) {
         String[] champs = ligne.split(",", -1);

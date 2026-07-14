@@ -1,3 +1,5 @@
+package com.gestioncontacts;
+
 /**
  * Exception levée lorsqu'un email ne respecte pas un format valide.
  */
